@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: printopia-api
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/printopia}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update # Use 'validate' or 'none' in production with Flyway/Liquibase
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8080
+
+# Custom Application Properties
+printopia:
+  security:
+    jwt:
+      secret-key: ${JWT_SECRET_KEY:defaultSecretKeyWithAtLeast256BitsLengthForHmacSha256!}
+      expiration: 86400000 # 24 hours in milliseconds
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:demo}
+    api-key: ${CLOUDINARY_API_KEY:123}
+    api-secret: ${CLOUDINARY_API_SECRET:abc}
+  stripe:
+    secret-key: ${STRIPE_SECRET_KEY:sk_test_123}
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_123}
+
+# Swagger/OpenAPI Configuration
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
