@@ -23,7 +23,7 @@ import java.util.Map;
 public class MpesaService {
 
     private final MpesaConfig mpesaConfig;
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestTemplate restTemplate;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     public String getAccessToken() {
