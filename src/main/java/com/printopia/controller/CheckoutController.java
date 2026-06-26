@@ -1,5 +1,8 @@
 package com.printopia.controller;
 
+import com.printopia.dto.MpesaStkPushRequest;
+import com.printopia.dto.MpesaStkPushResponse;
+import com.printopia.service.MpesaService;
 import com.printopia.service.StripeService;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +19,24 @@ import java.util.Map;
 public class CheckoutController {
 
     private final StripeService stripeService;
+    private final MpesaService mpesaService;
+
+    @PostMapping("/mpesa-stk-push")
+    public ResponseEntity<?> initiateMpesaStkPush(@RequestBody MpesaStkPushRequest request) {
+        try {
+            MpesaStkPushResponse response = mpesaService.performStkPush(request);
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @PostMapping("/mpesa-callback")
+    public ResponseEntity<String> handleMpesaCallback(@RequestBody Map<String, Object> payload) {
+        // Here you would process the callback payload from Safaricom
+        // to update the order status
+        return ResponseEntity.ok("Received");
+    }
 
     @PostMapping("/create-payment-intent")
     public ResponseEntity<?> createPaymentIntent(@RequestBody CheckoutRequest request) {

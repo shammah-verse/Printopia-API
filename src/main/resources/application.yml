@@ -33,6 +33,12 @@ printopia:
   stripe:
     secret-key: ${STRIPE_SECRET_KEY:sk_test_123}
     webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_123}
+  mpesa:
+    consumer-key: ${MPESA_CONSUMER_KEY:123}
+    consumer-secret: ${MPESA_CONSUMER_SECRET:abc}
+    passkey: ${MPESA_PASSKEY:passkey}
+    shortcode: ${MPESA_SHORTCODE:174379}
+    base-url: ${MPESA_BASE_URL:https://sandbox.safaricom.co.ke}
 
 # Swagger/OpenAPI Configuration
 springdoc:
